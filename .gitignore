@@ -8,6 +8,8 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+*.tsbuildinfo
+coverage/
 dist
 dist-ssr
 *.local
@@ -23,5 +25,24 @@ dist-ssr
 *.sln
 *.sw?
 
+# Environment files (keep only the template)
 .env
+.env.*
+**/.env
+**/.env.*
+!.env.example
 
+# Virtual environments (e.g. Python tooling used alongside the app)
+.venv/
+.venv*/
+venv/
+venv*/
+env/
+ENV/
+
+# Sample / scratch files
+samples/
+sample_data/
+*.sample
+*.bak
+.claude/settings.local.json
