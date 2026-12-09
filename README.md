@@ -27,9 +27,10 @@ There is no sign-up page. Admins create every kind of account, and sales staff c
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
-| `VITE_SERVER_URL` | Backend origin, without a trailing slash | production server |
+| `VITE_SERVER_URL` | Backend origin, without a trailing slash | `https://tutorconnect-backend-p8dk.onrender.com` |
 | `VITE_WEBSOCKET_URL` | WebSocket base | `VITE_SERVER_URL` with `ws(s)://` and `/ws` |
 | `VITE_ICE_SERVERS` | JSON list of STUN/TURN servers for session video | Google STUN |
+| `VITE_ANDROID_APK_URL` | Android APK link on the sign-in page | newest release of [TutorConnect-mobileapp](https://github.com/Aditya-Naresh/TutorConnect-mobileapp/releases/latest/download/TutorConnect.apk) |
 
 For production video calls, add a TURN server so that users behind strict firewalls can still connect.
 
