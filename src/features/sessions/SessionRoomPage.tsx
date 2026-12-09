@@ -140,6 +140,8 @@ export function SessionRoomPage() {
         setPeer({ id: msg.user, name: msg.name });
         send({ type: "peer-present" });
         announceMedia();
+        // The server keeps no whiteboard state, so whoever stays in the room replays it to the newcomer.
+        for (const stroke of board.current?.snapshot() ?? []) send({ type: "draw", ...stroke });
         if (me.id < msg.user) await makeOffer();
         return;
       case "peer-present":
