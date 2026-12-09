@@ -13,6 +13,8 @@ export interface Stroke {
 export interface WhiteboardHandle {
   applyRemote: (stroke: Stroke) => void;
   clear: () => void;
+  /** Everything drawn so far, merged into a few batches, so it can be replayed to a peer who just joined. */
+  snapshot: () => Stroke[];
 }
 
 const COLORS = ["#0f172a", "#4f46e5", "#e11d48", "#059669", "#d97706"];
@@ -82,6 +84,15 @@ export function Whiteboard({ onStroke, onClear, ref }: { onStroke: (s: Stroke) =
         drawStroke(stroke);
       },
       clear: clearLocal,
+      snapshot: () => {
+        const out: Stroke[] = [];
+        for (const s of strokes.current) {
+          const last = out[out.length - 1];
+          if (last && last.color === s.color && last.size === s.size && last.segs.length < 200) last.segs.push(...s.segs);
+          else out.push({ segs: [...s.segs], color: s.color, size: s.size });
+        }
+        return out;
+      },
     }),
     [drawStroke, clearLocal],
   );
