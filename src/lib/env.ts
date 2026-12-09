@@ -5,6 +5,11 @@ const stripTrailingSlash = (url: string) => url.replace(/\/+$/, "");
 /** Backend origin, e.g. http://localhost:8000 */
 export const SERVER = stripTrailingSlash(import.meta.env.VITE_SERVER_URL || DEFAULT_SERVER);
 
+/** Where the Android app is downloaded from. The URL always serves the newest build published by the mobile app's CI. */
+export const ANDROID_APK_URL =
+  import.meta.env.VITE_ANDROID_APK_URL ||
+  "https://github.com/Aditya-Naresh/TutorConnect-mobileapp/releases/latest/download/TutorConnect.apk";
+
 /** REST API base */
 export const API_URL = `${SERVER}/api`;
 
