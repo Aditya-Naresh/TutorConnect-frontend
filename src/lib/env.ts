@@ -1,4 +1,4 @@
-const DEFAULT_SERVER = "https://tutorconnect.codewithjoe.in";
+const DEFAULT_SERVER = "https://tutorconnect-backend-p8dk.onrender.com";
 
 const stripTrailingSlash = (url: string) => url.replace(/\/+$/, "");
 
