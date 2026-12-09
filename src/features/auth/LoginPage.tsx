@@ -1,13 +1,14 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff } from "lucide-react";
+import { Download, Eye, EyeOff, Smartphone } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Form";
 import { api, toApiError } from "@/lib/api";
+import { ANDROID_APK_URL } from "@/lib/env";
 import type { LoginResponse } from "@/lib/types";
 import { useAuth } from "@/store/auth";
 
@@ -72,6 +73,17 @@ export function LoginPage() {
       <p className="mt-8 text-center text-sm text-slate-500">
         Don't have an account? Accounts are created by your centre's admin or sales team.
       </p>
+      <div className="mt-6 flex items-center gap-3 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200">
+        <Smartphone className="size-5 shrink-0 text-brand-600" aria-hidden />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-medium text-slate-900">Get the Android app</p>
+          <p className="text-xs text-slate-500">Android only. Download the APK on your phone and allow installs from your browser when asked.</p>
+        </div>
+        <a href={ANDROID_APK_URL} download rel="noopener" className={buttonClass("outline", "sm")}>
+          <Download className="size-4" aria-hidden />
+          APK
+        </a>
+      </div>
     </div>
   );
 }
